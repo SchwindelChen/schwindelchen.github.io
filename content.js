@@ -32,7 +32,7 @@ window.siteContent = {
     topics: [
       { zh: "马克思主义国家理论与世界体系分析", en: "Marxist state theory and world-systems analysis" },
       { zh: "技术进步、资本积累与中国经济增长", en: "Technological progress, capital accumulation, and economic growth in China" },
-      { zh: "科技创新体系的政治经济学分析", en: "Political Economy of Innovation Systems" },
+      { zh: "数字时代的生产方式变革", en: "Transformations in the Mode of Production in the Digital Age" },
       { zh: "ABM、统计均衡等计算方法在政治经济学中的应用", en: "Applications of computational methods such as agent-based modeling (ABM) and statistical equilibrium in political economy" },
     ],
   },
@@ -55,8 +55,8 @@ window.siteContent = {
     },
     {
       type: "Working paper",
-      zh: "Beyond the Unitary Myth: A Critical Examination of the History of Marxist State Theory",
-      en: "Beyond the Unitary Myth: A Critical Examination of the History of Marxist State Theory",
+      zh: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory",
+      en: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory",
       noteZh: "",
       noteEn: "",
       href: "research.html#working",
@@ -120,7 +120,7 @@ window.siteContent = {
     },
   ],
   working: [
-    { type: "Working paper", titleZh: "Beyond the Unitary Myth: A Critical Examination of the History of Marxist State Theory", titleEn: "Beyond the Unitary Myth: A Critical Examination of the History of Marxist State Theory", authorsZh: "陈昭宇", authorsEn: "Zhaoyu Chen", english: true },
+    { type: "Working paper", titleZh: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory", titleEn: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory", authorsZh: "陈昭宇", authorsEn: "Zhaoyu Chen", english: true },
     { type: "Working paper", titleZh: "重访资本主义国家理论的三个传统：一项对理论史的再考察", titleEn: "Revisiting the Three Traditions of Capitalist State Theory: A Reexamination of the History of Theory", authorsZh: "陈昭宇", authorsEn: "Zhaoyu Chen" },
     { type: "Working paper", titleZh: "行业全劳动生产率的宏观加总与中国生产效率增速再评估", titleEn: "Macroeconomic Aggregation of Industry-level Total Labor Productivity and a Reassessment of Growth in China’s Production Efficiency", authorsZh: "陈昭宇、冯志轩、马梦挺", authorsEn: "Zhaoyu Chen, Zhixuan Feng, and Mengting Ma", corresponding: true },
     { type: "Working paper", titleZh: "反思增加值：一个社会劳动核算的视角", titleEn: "Rethinking Value Added: A Social Labor Accounting Perspective", authorsZh: "马梦挺、陈昭宇", authorsEn: "Mengting Ma and Zhaoyu Chen" },
