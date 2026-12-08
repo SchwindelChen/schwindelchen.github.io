@@ -28,6 +28,8 @@ jobs:
         run: node scripts/build-static.mjs
       - name: Check generated HTML and SEO links
         run: node scripts/check-seo.mjs
+      - name: Preserve Google Search Console verification file
+        run: printf '%s\n' '4bb025115bef05e794c6611d7682496f023cba6280aefbbb6364f254227ab069  google0c566614ae713545.html' | sha256sum --check
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact
