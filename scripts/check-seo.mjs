@@ -38,18 +38,18 @@ for (const page of pages) {
   assert.equal(tags(html, "h1").length, 1, `${label}: single H1`);
   assert(tags(html, "h2").length >= 2);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1];
-  assert(main.length > 5000, `${label}: static body`);
+  assert(main.length > 2500, `${label}: static body`);
   if (page.key === "home") assert(main.includes("北京大学") || main.includes("Peking University"));
   if (page.key === "research") {
     assert.equal(tags(main, "article").length, 8, `${label}: publication and working-paper count`);
     assert(main.includes('class="authors"') && main.includes("Beyond the Myth of Synthesis"));
-    assert(main.includes("Conference presentation"));
+    assert(main.includes(page.locale === "zh" ? "会议汇报" : "Conference presentation"));
   } else {
     const orcid = tags(main, "a").find((a) => a.href === "https://orcid.org/0009-0005-9530-4852");
     assert(orcid, `${label}: ORCID`);
     assert.equal(orcid.target, "_blank");
     assert(orcid.rel.includes("noopener") && orcid.rel.includes("noreferrer") && orcid["aria-label"]);
-    assert(main.includes("Wuhan University"));
+    assert(main.includes(page.locale === "zh" ? "武汉大学" : "Wuhan University"));
     const portrait = tags(main, "img").find((i) => i.src.includes("zhaoyu-chen-web.jpg"));
     assert(portrait.alt.includes(page.locale === "zh" ? "北京大学经济学院" : "Peking University"));
   }
@@ -69,9 +69,14 @@ for (const page of pages) {
   assert.equal((graph[0].mainEntity || graph[0].about)["@id"], person["@id"]);
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]);
   assert.equal(ids.length, new Set(ids).size, `${label}: duplicate IDs`);
+  const toggle = tags(html, "a").find((a) => a.id === "language-toggle");
+  const opposite = pages.find((p) => p.key === page.key && p.locale !== page.locale);
+  assert(toggle, `${label}: crawlable language link`);
+  assert.equal(new URL(toggle.href, url).href, new URL(opposite.path, siteUrl).href, `${label}: corresponding language page`);
+  assert.equal(toggle.hreflang, opposite.language);
   if (page.locale === "zh") {
-    const toggle = tags(html, "a").find((a) => a.id === "language-toggle");
-    assert(toggle && toggle.href.startsWith("en/"), `${label}: crawlable EN link`);
+    assert(!html.includes('class="lang-en"'), `${label}: no duplicate English spans`);
+    assert(!main.includes("Zhaoyu Chen is a Ph.D.") && !main.includes("My main research areas"));
   }
   // 解析所有站内链接、图片、CSS、脚本和锚点；不访问外网。
   for (const item of [...tags(html, "a"), ...links, ...tags(html, "img"), ...scripts]) {

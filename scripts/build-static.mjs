@@ -104,6 +104,25 @@ function head(page, content) {
   return `  <head>\n    <!-- Generated from seo.config.mjs and content.js; edit those sources. -->\n    ${tags.join("\n    ")}\n  </head>`;
 }
 
+function header(page, content) {
+  const en = page.locale === "en";
+  const home = page.key === "home";
+  const labels = en ? ["Home", "Research", "Honors", "Contact"] : ["首页", "研究", "荣誉", "联系"];
+  const opposite = alternatives(page).find((other) => other.locale !== page.locale);
+  const languageHref = `${en ? "../" : ""}${opposite.path || ""}`;
+  const brand = en ? escapeHtml(content.person.nameEn) : `${escapeHtml(content.person.nameZh)} <span>| ${escapeHtml(content.person.nameEn)}</span>`;
+  return `<header class="site-header"><div class="container nav-wrap">
+      <a class="brand" href="./">${brand}</a>
+      <nav aria-label="${en ? "Main navigation" : "主导航"}">
+        <a${home ? ' class="active"' : ""} href="./">${labels[0]}</a>
+        <a${home ? "" : ' class="active"'} href="research.html">${labels[1]}</a>
+        <a href="${home ? "" : "./"}#honors">${labels[2]}</a>
+        <a href="${home ? "" : "./"}#contact">${labels[3]}</a>
+        <a class="language-toggle" id="language-toggle" href="${languageHref}" hreflang="${opposite.language}" lang="${opposite.language}" aria-label="${en ? "Switch to Chinese" : "切换为英文网页"}">${en ? "中文" : "EN"}</a>
+      </nav>
+    </div></header>`;
+}
+
 async function writeStaticPage(page) {
   const { file: filename } = page;
   const pageUrl = new URL(filename, projectRoot);
@@ -126,12 +145,12 @@ async function writeStaticPage(page) {
   generatedPage = generatedPage.replace(/^[ \t]*<head>[\s\S]*?<\/head>/m, head(page, content));
   generatedPage = generatedPage.replace(/<html lang="[^"]+">/, `<html lang="${page.language}">`);
   generatedPage = generatedPage.replace(/<body(?: class="[^"]*")?>/, `<body class="${page.locale === "en" ? "is-en " : ""}theme-photo-cream">`);
+  generatedPage = generatedPage.replace(/<header\b[^>]*>[\s\S]*?<\/header>/, header(page, content));
   // 所有内部首页链接使用目录规范 URL；/index.html 兼容旧书签，由 canonical 合并。
   generatedPage = generatedPage.replaceAll('href="index.html', 'href="./');
   if (page.locale === "zh") {
-    const enPath = alternatives(page).find((other) => other.locale === "en").path;
-    const toggle = `<a class="language-toggle" id="language-toggle" href="${enPath}" hreflang="en" aria-label="Switch to English" data-en-href="${enPath}" data-zh-href="${page.path || "./"}" data-title-en="${escapeHtml(metadata[page.key].en.title)}">EN</a>`;
-    generatedPage = generatedPage.replace(/<(button|a) class="language-toggle"[^>]*>[\s\S]*?<\/(?:button|a)>/, toggle);
+    generatedPage = generatedPage.replaceAll("Built with HTML &amp; CSS · GitHub Pages", "基于 HTML 与 CSS 构建 · GitHub Pages");
+    generatedPage = generatedPage.replace(/<span class="lang-en">[^<]*<\/span>/g, "").replace(/<span class="lang-zh">([^<]*)<\/span>/g, "$1");
     generatedPage = generatedPage.replace(/\s*<script(?: src="content.js")?>[\s\S]*?<\/script>/g, "");
     generatedPage = generatedPage.replace(/\s*<script src="site-ui.js"[^>]*><\/script>/g, "");
     generatedPage = generatedPage.replace("  </body>", '    <script src="site-ui.js" defer></script>\n  </body>');
