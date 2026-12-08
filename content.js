@@ -6,6 +6,7 @@ window.siteContent = {
   person: {
     nameZh: "陈昭宇",
     nameEn: "Zhaoyu Chen",
+    orcid: "0009-0005-9530-4852",
     heroHandle: "",
     affiliationZh: "北京大学经济学院 · 2026 级政治经济学方向博士研究生",
     affiliationEn: "Ph.D. student in Political Economy, School of Economics, Peking University · 2026 cohort",
@@ -144,11 +145,17 @@ const formatPublicationTitles = (value) => publicationTitles.reduce((formatted, 
 const bi = (zh, en) => `<span class="lang-zh">${formatPublicationTitles(zh)}</span><span class="lang-en">${formatPublicationTitles(en)}</span>`;
 const linkTheme = (href) => href;
 
+function renderOrcid(englishOnly = false) {
+  const id = esc(window.siteContent.person.orcid);
+  const label = englishOnly ? "View Zhaoyu Chen’s ORCID profile (opens in a new tab)" : "查看陈昭宇的 ORCID 学术档案（新标签页打开） / View ORCID profile";
+  return `<p class="academic-links"><a class="text-link orcid-link" href="https://orcid.org/${id}" target="_blank" rel="me noopener noreferrer" aria-label="${label}"><img src="${englishOnly ? "../" : ""}assets/orcid.svg" alt="ORCID iD" width="24" height="24" /> <span>ORCID ${id}</span></a></p>`;
+}
+
 function renderHome() {
   const c = window.siteContent;
   return `
     <section class="hero" id="about">
-      <div class="hero-copy-wrap"><p class="eyebrow">Political Economy · Personal Homepage</p><h1>${esc(c.person.nameZh)}</h1><p class="hero-subtitle"><span class="lang-zh">${esc(c.person.nameEn)}<span class="hero-handle">${esc(c.person.heroHandle)}</span></span><span class="lang-en">${esc(c.person.nameEn)}<span class="hero-handle">${esc(c.person.heroHandle)}</span></span></p><p class="hero-affiliation">${bi(c.person.affiliationZh, c.person.affiliationEn)}</p><p class="hero-copy">${bi(c.person.summaryZh, c.person.summaryEn)}</p><div class="link-row"><a class="button" href="research.html"><span class="lang-zh">查看研究</span><span class="lang-en">View research</span></a><a class="text-link" href="mailto:${c.contact}">${c.contact} ↗</a></div></div>
+      <div class="hero-copy-wrap"><p class="eyebrow">Political Economy · Personal Homepage</p><h1>${esc(c.person.nameZh)}</h1><p class="hero-subtitle"><span class="lang-zh">${esc(c.person.nameEn)}<span class="hero-handle">${esc(c.person.heroHandle)}</span></span><span class="lang-en">${esc(c.person.nameEn)}<span class="hero-handle">${esc(c.person.heroHandle)}</span></span></p><p class="hero-affiliation">${bi(c.person.affiliationZh, c.person.affiliationEn)}</p><p class="hero-copy">${bi(c.person.summaryZh, c.person.summaryEn)}</p><div class="link-row"><a class="button" href="research.html"><span class="lang-zh">查看研究</span><span class="lang-en">View research</span></a><a class="text-link" href="mailto:${c.contact}">${c.contact} ↗</a></div>${renderOrcid()}</div>
       <figure class="hero-photo"><img src="assets/zhaoyu-chen.jpg" alt="陈昭宇肖像" /><figcaption>陈昭宇 · Zhaoyu Chen</figcaption></figure>
     </section>
     <section class="section two-column" aria-labelledby="bio-title"><div><p class="eyebrow">About me</p><h2 id="bio-title"><span class="lang-zh">个人简介</span><span class="lang-en">About</span></h2></div><div class="section-copy">${c.about.map((item) => `<p>${bi(item.zh, item.en)}</p>`).join("")}</div></section>
@@ -170,7 +177,7 @@ function renderEnglishHome() {
   const c = window.siteContent;
   return `
     <section class="hero" id="about">
-      <div class="hero-copy-wrap"><p class="eyebrow">Political Economy · Personal Homepage</p><h1>${esc(c.person.nameEn)}</h1><p class="hero-subtitle" lang="zh-CN">${esc(c.person.nameZh)}</p><p class="hero-affiliation">${esc(c.person.affiliationEn)}</p><p class="hero-copy">${esc(c.person.summaryEn)}</p><div class="link-row"><a class="button" href="research.html">View research</a><a class="text-link" href="mailto:${c.contact}">${c.contact} ↗</a></div></div>
+      <div class="hero-copy-wrap"><p class="eyebrow">Political Economy · Personal Homepage</p><h1>${esc(c.person.nameEn)}</h1><p class="hero-subtitle" lang="zh-CN">${esc(c.person.nameZh)}</p><p class="hero-affiliation">${esc(c.person.affiliationEn)}</p><p class="hero-copy">${esc(c.person.summaryEn)}</p><div class="link-row"><a class="button" href="research.html">View research</a><a class="text-link" href="mailto:${c.contact}">${c.contact} ↗</a></div>${renderOrcid(true)}</div>
       <figure class="hero-photo"><img src="../assets/zhaoyu-chen.jpg" alt="Portrait of Zhaoyu Chen" /><figcaption>Zhaoyu Chen</figcaption></figure>
     </section>
     <section class="section two-column" aria-labelledby="bio-title"><div><p class="eyebrow">About me</p><h2 id="bio-title">About</h2></div><div class="section-copy">${c.about.map((item) => `<p>${esc(item.en)}</p>`).join("")}</div></section>

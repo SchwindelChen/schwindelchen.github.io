@@ -26,6 +26,8 @@ jobs:
           node-version: 20
       - name: Generate static HTML from content.js
         run: node scripts/build-static.mjs
+      - name: Check generated HTML and SEO links
+        run: node scripts/check-seo.mjs
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload site artifact

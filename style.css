@@ -79,6 +79,9 @@ nav a:hover {
 }
 
 .language-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 5px 8px;
   border: 1px solid var(--line);
   color: var(--muted);
@@ -252,6 +255,29 @@ h3 {
   border-bottom: 1px solid currentColor;
   font-family: Arial, sans-serif;
   font-size: 0.78rem;
+}
+
+.academic-links {
+  margin: 16px 0 0;
+}
+
+.orcid-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.orcid-link img {
+  flex: 0 0 24px;
+}
+
+.hero-photo img {
+  height: auto;
+}
+
+a:focus-visible, summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
 .section {

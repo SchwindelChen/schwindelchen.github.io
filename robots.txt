@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://schwindelchen.github.io/sitemap.xml

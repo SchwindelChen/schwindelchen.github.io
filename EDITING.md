@@ -14,6 +14,7 @@
 ## 文案位置
 
 - `person`：姓名、身份、首页简介
+- `person.orcid`：ORCID iD（自动同步主页链接与结构化数据）
 - `about`：个人简介两段文字
 - `research`：研究方向和近期关注议题
 - `selected`：首页代表性成果卡片
@@ -33,3 +34,7 @@
 - 私下在电脑本地打开网页时，可以用 `?theme=minimal` 预览黑白极简版。
 - `style.css`、`style-minimal.css` 和 `style-photo-cream.css` 属于排版文件，除非要改设计，否则不要修改。
 - `index.html` 和 `research.html` 中的正文由 `content.js` 自动生成，不要直接修改生成的正文区块。
+- `en/index.html`、`en/research.html` 同样自动生成。四个页面在无 JavaScript 时都能显示正文。
+- 搜索标题和简介修改 `seo.config.mjs` 的 `metadata`，不要直接改页面 head。
+- 本地修改后运行 `node scripts/build-static.mjs` 和 `node scripts/check-seo.mjs`，提交相关源文件和生成文件；在 GitHub 上改源文件并提交则由 Actions 自动生成和发布。
+- sitemap、robots、JSON-LD、站长平台验证文件的维护方法见 `README.md`。
