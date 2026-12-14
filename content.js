@@ -28,8 +28,8 @@ window.siteContent = {
     introEn: "My research spans Marxist political economy, the Chinese economy, the Political Economy of Development, and computational methods in political economy.",
     leadZh: "主要研究方向包括马克思主义政治经济学、中国特色社会主义政治经济学、发展政治经济学与政治经济学的计算方法。",
     leadEn: "My main research areas are Marxist political economy, the Chinese economy, the Political Economy of Development, and computational methods in political economy.",
-    positionZh: "我的研究立足马克思主义政治经济学基本理论，沿两条相互联系的主线展开：一是以资本积累与社会再生产为理论线索，运用现代经济分析方法，研究技术变迁、收入分配与经济增长的内在联系，揭示中国宏观经济运行与发展的机制；二是从中国特色社会主义经济实践出发，研究社会主义市场经济中的基础理论问题，推进中国特色社会主义政治经济学的理论发展。",
-    positionEn: "My research is grounded in Marxian political economy, with a particular focus on capital accumulation and social reproduction. I employ modern quantitative methods, including national accounting, input–output analysis, and dynamic macroeconomic modelling, to investigate the interplay between technological change, income distribution, and economic growth. My research aims to advance Marxian economic theory and to deepen our understanding of the mechanisms underlying China's economic development.",
+    positionZh: "我的研究立足马克思主义政治经济学基本理论，沿两条相互联系的主线展开：一是以资本积累与社会再生产为理论线索，运用现代经济分析方法，研究技术变迁、收入分配与经济增长的内在联系；二是聚焦中国特色社会主义经济实践的重大问题，推进中国特色社会主义政治经济学的理论发展。",
+    positionEn: "My research is grounded in Marxian political economy and develops along two interconnected strands. The first examines capital accumulation, technological change, income distribution, and economic growth, drawing on national accounting, input–output analysis, and dynamic macroeconomic modelling, with a particular focus on China. The second explores foundational theoretical issues in political economy, centring on state–capital relations and their implications for institutional change, competition, and economic development.",
     recentZh: "近期关注以下议题：",
     recentEn: "Recent interests include:",
     topics: [
