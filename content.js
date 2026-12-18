@@ -31,12 +31,12 @@ window.siteContent = {
     positionZh: "我的研究立足马克思主义政治经济学基本理论，沿两条相互联系的主线展开：一是以资本积累与社会再生产为理论线索，运用现代经济分析方法，研究技术变迁、收入分配与经济增长的内在联系；二是聚焦中国特色社会主义经济实践的重大问题，推进中国特色社会主义政治经济学的理论发展。",
     positionEn: "My research is grounded in Marxian political economy and develops along two interconnected strands. The first examines capital accumulation, technological change, income distribution, and economic growth, drawing on national accounting, input–output analysis, and dynamic macroeconomic modelling, with a particular focus on China. The second explores foundational theoretical issues in political economy, centring on state–capital relations and their implications for institutional change, competition, and economic development.",
     recentZh: "近期关注以下议题：",
-    recentEn: "Recent interests include:",
+    recentEn: "Recent research interests include:",
     topics: [
       { zh: "马克思主义国家理论与世界体系分析", en: "Marxist state theory and world-systems analysis" },
-      { zh: "技术进步、资本积累与中国经济增长", en: "Technological progress, capital accumulation, and economic growth in China" },
-      { zh: "社会主义经济理论中的创新、增长与分配", en: "Innovation, Growth, and Distribution in Socialist Economic Theory" },
-      { zh: "ABM、统计均衡等计算方法在政治经济学中的应用", en: "Applications of computational methods such as agent-based modeling (ABM) and statistical equilibrium in political economy" },
+      { zh: "技术变迁、资本积累与经济增长", en: "Technological change, capital accumulation, and economic growth" },
+      { zh: "结构变迁与收入分配", en: "Structural change and income distribution" },
+      { zh: "投入产出分析、基于主体的建模（ABM）与统计均衡方法在政治经济学中的应用", en: "Applications of input–output analysis, agent-based modelling (ABM), and statistical equilibrium methods in political economy" },
     ],
   },
   selected: [
@@ -58,8 +58,8 @@ window.siteContent = {
     },
     {
       type: "Working paper",
-      zh: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory",
-      en: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory",
+      zh: "Beyond the Myth of Synthesis: Revisiting Postwar Marxist State Theory",
+      en: "Beyond the Myth of Synthesis: Revisiting Postwar Marxist State Theory",
       noteZh: "",
       noteEn: "",
       href: "research.html#working",
@@ -123,7 +123,7 @@ window.siteContent = {
     },
   ],
   working: [
-    { type: "Working paper", titleZh: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory", titleEn: "Beyond the Myth of Synthesis: Reconstructing Postwar Marxist State Theory", authorsZh: "陈昭宇", authorsEn: "Zhaoyu Chen", english: true },
+    { type: "Working paper", titleZh: "Beyond the Myth of Synthesis: Revisiting Postwar Marxist State Theory", titleEn: "Beyond the Myth of Synthesis: Revisiting Postwar Marxist State Theory", authorsZh: "陈昭宇", authorsEn: "Zhaoyu Chen", english: true },
     { type: "Working paper", titleZh: "重访资本主义国家理论的三个传统：一项对理论史的再考察", titleEn: "Revisiting the Three Traditions of Capitalist State Theory: A Reexamination of the History of Theory", authorsZh: "陈昭宇", authorsEn: "Zhaoyu Chen", conferenceZh: "曾在《资本论》研究会第 28 届年会、第 19 届中国政治经济学年会上作论文汇报。", conferenceEn: "Presented a paper at the 28th Annual Conference of the Capital Research Association and the 19th China Political Economy Annual Conference." },
     { type: "Working paper", titleZh: "行业全劳动生产率的宏观加总与中国生产效率增速再评估", titleEn: "Macroeconomic Aggregation of Industry-level Total Labor Productivity and a Reassessment of Growth in China’s Production Efficiency", authorsZh: "陈昭宇、冯志轩、马梦挺", authorsEn: "Zhaoyu Chen, Zhixuan Feng, and Mengting Ma", corresponding: true },
     { type: "Working paper", titleZh: "增加值劳动生产率与社会劳动节约——一个古典—马克思主义分析", titleEn: "Value-Added Labor Productivity and Social Labor Savings: A Classical–Marxian Analysis", authorsZh: "马梦挺、陈昭宇", authorsEn: "Mengting Ma and Zhaoyu Chen" },
